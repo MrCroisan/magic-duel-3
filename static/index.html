@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>МАГИЧЕСКАЯ ДУЭЛЬ // PS1 DARK FANTASY RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Press+Start+2P&family=VT323&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="crt-overlay" aria-hidden="true">
+    <div class="crt-scanlines"></div>
+    <div class="crt-vignette"></div>
+    <div class="crt-roll"></div>
+  </div>
+
+  <div id="screen-flash" class="screen-flash" aria-hidden="true"></div>
+
+  <div id="mage-templates" hidden>
+    <svg id="svg-mage-dark" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" class="mage-portrait mage-dark">
+      <rect x="11" y="2" width="10" height="3" fill="#4a3060" />
+      <rect x="9" y="5" width="14" height="4" fill="#2a1e3d" />
+      <rect x="8" y="9" width="16" height="8" fill="#120d1d" />
+      <rect x="10" y="10" width="12" height="6" fill="#0a0612" />
+      <rect x="12" y="12" width="2" height="2" fill="#d4af37" />
+      <rect x="18" y="12" width="2" height="2" fill="#d4af37" />
+      <rect x="9" y="17" width="14" height="12" fill="#2a1e3d" />
+      <rect x="12" y="18" width="8" height="10" fill="#4a3060" />
+      <rect x="14" y="18" width="4" height="10" fill="#7d4fa8" />
+      <rect x="4" y="6" width="2" height="24" fill="#d4af37" />
+      <rect x="3" y="3" width="4" height="4" fill="#7d4fa8" />
+      <rect x="4" y="4" width="2" height="2" fill="#f0d76a" />
+      <rect x="6" y="18" width="3" height="3" fill="#c8b8d8" />
+    </svg>
+
+    <svg id="svg-mage-fire" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" class="mage-portrait mage-fire">
+      <rect x="7" y="2" width="3" height="6" fill="#d4af37" />
+      <rect x="22" y="2" width="3" height="6" fill="#d4af37" />
+      <rect x="10" y="6" width="12" height="4" fill="#8b1a1a" />
+      <rect x="9" y="10" width="14" height="7" fill="#120d1d" />
+      <rect x="11" y="10" width="10" height="6" fill="#0a0612" />
+      <rect x="12" y="12" width="2" height="2" fill="#d42a2a" />
+      <rect x="18" y="12" width="2" height="2" fill="#d42a2a" />
+      <rect x="8" y="17" width="16" height="12" fill="#8b1a1a" />
+      <rect x="11" y="18" width="10" height="10" fill="#d42a2a" />
+      <rect x="14" y="19" width="4" height="8" fill="#f0d76a" />
+      <rect x="25" y="11" width="4" height="6" fill="#d42a2a" />
+      <rect x="26" y="9" width="2" height="5" fill="#f0d76a" />
+      <rect x="25" y="17" width="3" height="3" fill="#e8dcc0" />
+    </svg>
+  </div>
+
+  <main id="screen-auth" class="screen active">
+    <div class="auth-backdrop-stars"></div>
+    <section class="auth-panel ps1-bevel">
+      <div class="auth-emblem" aria-hidden="true">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" class="emblem-svg">
+          <rect x="10" y="2" width="12" height="2" fill="#d4af37" />
+          <rect x="6" y="4" width="4" height="2" fill="#d4af37" />
+          <rect x="22" y="4" width="4" height="2" fill="#d4af37" />
+          <rect x="4" y="6" width="2" height="20" fill="#7d4fa8" />
+          <rect x="26" y="6" width="2" height="20" fill="#7d4fa8" />
+          <rect x="6" y="26" width="4" height="2" fill="#d4af37" />
+          <rect x="22" y="26" width="4" height="2" fill="#d4af37" />
+          <rect x="10" y="28" width="12" height="2" fill="#d4af37" />
+          <rect x="10" y="7" width="12" height="12" fill="#e8dcc0" />
+          <rect x="12" y="11" width="3" height="3" fill="#0a0612" />
+          <rect x="17" y="11" width="3" height="3" fill="#0a0612" />
+          <rect x="15" y="14" width="2" height="2" fill="#8b1a1a" />
+          <rect x="11" y="19" width="10" height="4" fill="#c8b8d8" />
+          <rect x="13" y="20" width="1" height="3" fill="#0a0612" />
+          <rect x="16" y="20" width="1" height="3" fill="#0a0612" />
+          <rect x="19" y="20" width="1" height="3" fill="#0a0612" />
+        </svg>
+      </div>
+
+      <h1 class="game-title">МАГИЧЕСКАЯ ДУЭЛЬ</h1>
+      <p class="game-subtitle">CHRONICLES OF THE ARCANE ARENA // 1998</p>
+
+      <div class="auth-tabs">
+        <button type="button" id="tab-login" class="ps1-btn auth-tab active">ВОЙТИ</button>
+        <button type="button" id="tab-register" class="ps1-btn auth-tab">РЕГИСТРАЦИЯ</button>
+      </div>
+
+      <form id="auth-form" class="auth-form" autocomplete="off">
+        <div class="form-group">
+          <label for="auth-username">ИМЯ МАГА (3–20 СИМВОЛОВ)</label>
+          <input
+            type="text"
+            id="auth-username"
+            class="ps1-input"
+            minlength="3"
+            maxlength="20"
+            required
+            placeholder="Архимаг"
+          />
+        </div>
+        <div class="form-group">
+          <label for="auth-password">ТАЙНЫЙ КЛЮЧ (ПАРОЛЬ)</label>
+          <input
+            type="password"
+            id="auth-password"
+            class="ps1-input"
+            minlength="4"
+            maxlength="64"
+            required
+            placeholder="••••••"
+          />
+        </div>
+
+        <button type="submit" id="auth-submit-btn" class="ps1-btn ps1-btn-gold auth-submit">
+          ВОЙТИ В БАШНЮ
+        </button>
+
+        <div id="auth-error" class="auth-error" hidden></div>
+      </form>
+    </section>
+  </main>
+
+  <section id="screen-lobby" class="screen">
+    <header class="lobby-header ps1-bevel">
+      <div class="lobby-player-info">
+        <div id="lobby-avatar-slot" class="avatar-box ps1-bevel"></div>
+        <div class="player-meta">
+          <div class="player-name-row">
+            <span id="lobby-username" class="gold-text">МАГ</span>
+            <span class="rating-badge">★ <span id="lobby-rating">1000</span></span>
+          </div>
+          <div class="player-record">
+            ПОБЕДЫ: <span id="lobby-wins" class="heal-text">0</span>
+            &nbsp;|&nbsp;
+            ПОРАЖЕНИЯ: <span id="lobby-losses" class="blood-text">0</span>
+          </div>
+        </div>
+      </div>
+      <div class="lobby-header-actions">
+        <span id="ws-status-badge" class="ws-badge">WS: ОФЛАЙН</span>
+        <button type="button" id="btn-logout" class="ps1-btn ps1-btn-blood">ВЫЙТИ</button>
+      </div>
+    </header>
+
+    <div class="lobby-grid">
+      <aside class="lobby-panel ps1-bevel">
+        <h2 class="panel-title">ТОП-10 МАГОВ АРЕНЫ</h2>
+        <div class="table-scroll">
+          <table class="ps1-table" id="leaderboard-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>МАГ</th>
+                <th>РЕЙТИНГ</th>
+                <th>W/L</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+              <tr><td colspan="4" class="dim-text">Загрузка...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </aside>
+
+      <section class="lobby-center ps1-bevel">
+        <div class="duel-crest-box">
+          <div id="lobby-showcase-mage" class="showcase-mage"></div>
+          <h2 class="panel-title">РИТУАЛ ПРИЗЫВА</h2>
+          <p class="flavor-text">
+            Сразитесь 1 на 1 в сети или в соло-дуэли против Лича.<br />
+            100 HP • 10 MP • 30 сек на ход • 10% шанс крита
+          </p>
+        </div>
+
+        <div class="matchmaking-controls">
+          <button type="button" id="btn-find-match" class="ps1-btn ps1-btn-gold btn-huge">
+            ⚔ НАЙТИ СОПЕРНИКА (PvP)
+          </button>
+
+          <button type="button" id="btn-play-bot" class="ps1-btn ps1-btn-mana btn-huge">
+            💀 БОЙ С БОТОМ (СОЛО)
+          </button>
+
+          <div id="searching-box" class="searching-box" hidden>
+            <div class="searching-indicator">
+              <span class="pixel-spinner" aria-hidden="true"></span>
+              <span id="searching-timer">ПОИСК... (0:00)</span>
+            </div>
+            <button type="button" id="btn-cancel-search" class="ps1-btn ps1-btn-blood">
+              ОТМЕНИТЬ ПОИСК
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="lobby-panel ps1-bevel">
+        <h2 class="panel-title">ИСТОРИЯ БОЁВ</h2>
+        <div class="table-scroll">
+          <table class="ps1-table" id="history-table">
+            <thead>
+              <tr>
+                <th>ИТОГ</th>
+                <th>СОПЕРНИК</th>
+                <th>ХОДЫ</th>
+                <th>ЛОГ</th>
+              </tr>
+            </thead>
+            <tbody id="history-body">
+              <tr><td colspan="4" class="dim-text">Боёв пока нет</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="screen-arena" class="screen">
+    <div class="arena-stars" aria-hidden="true"></div>
+    <div class="arena-floor" aria-hidden="true"></div>
+
+    <div class="arena-pillar pillar-left ps1-bevel" aria-hidden="true">
+      <div class="pillar-cap"></div>
+      <div class="pillar-rune">✦</div>
+      <div class="pillar-rune">❖</div>
+      <div class="pillar-rune">✦</div>
+      <div class="pillar-base"></div>
+    </div>
+    <div class="arena-pillar pillar-right ps1-bevel" aria-hidden="true">
+      <div class="pillar-cap"></div>
+      <div class="pillar-rune">✦</div>
+      <div class="pillar-rune">❖</div>
+      <div class="pillar-rune">✦</div>
+      <div class="pillar-base"></div>
+    </div>
+
+    <div class="arena-layout">
+      <div class="arena-main">
+        <div id="opponent-panel" class="fighter-panel ps1-bevel">
+          <div class="fighter-identity">
+            <div class="portrait-wrapper" id="opponent-portrait-wrapper">
+              <div id="opponent-avatar" class="avatar-frame ps1-bevel"></div>
+              <div id="opponent-float-layer" class="float-layer"></div>
+            </div>
+            <div class="fighter-stats">
+              <div class="fighter-header-row">
+                <span id="opponent-name" class="fighter-name">СОПЕРНИК</span>
+                <span class="fighter-rating">★ <span id="opponent-rating">1000</span></span>
+              </div>
+              <div class="stat-bar-row">
+                <span class="stat-label blood-text">HP</span>
+                <div id="opponent-hp-bar" class="segmented-bar hp-bar"></div>
+                <span id="opponent-hp-text" class="stat-numbers">100 / 100</span>
+              </div>
+              <div class="stat-bar-row">
+                <span class="stat-label mana-text">MP</span>
+                <div id="opponent-mp-bar" class="segmented-bar mp-bar"></div>
+                <span id="opponent-mp-text" class="stat-numbers">10 / 10</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="opponent-hand" id="opponent-hand-backs" aria-label="Карты соперника">
+            <div class="card-back ps1-bevel"><span>?</span></div>
+            <div class="card-back ps1-bevel"><span>?</span></div>
+            <div class="card-back ps1-bevel"><span>?</span></div>
+          </div>
+        </div>
+
+        <div class="turn-center-bar">
+          <div id="turn-banner" class="turn-banner ps1-bevel">ОЖИДАНИЕ...</div>
+          <div class="turn-meta-row">
+            <span id="turn-counter-label" class="turn-number-label">ХОД #1</span>
+            <div class="timer-track ps1-bevel">
+              <div id="turn-timer-fill" class="timer-fill"></div>
+            </div>
+            <span id="turn-timer-seconds" class="timer-seconds">30с</span>
+          </div>
+        </div>
+
+        <div id="player-panel" class="fighter-panel ps1-bevel">
+          <div class="fighter-identity">
+            <div class="portrait-wrapper" id="player-portrait-wrapper">
+              <div id="player-avatar" class="avatar-frame ps1-bevel"></div>
+              <div id="player-float-layer" class="float-layer"></div>
+            </div>
+            <div class="fighter-stats">
+              <div class="fighter-header-row">
+                <span id="player-name" class="fighter-name">ВЫ</span>
+                <span class="fighter-rating">★ <span id="player-rating">1000</span></span>
+              </div>
+              <div class="stat-bar-row">
+                <span class="stat-label blood-text">HP</span>
+                <div id="player-hp-bar" class="segmented-bar hp-bar"></div>
+                <span id="player-hp-text" class="stat-numbers">100 / 100</span>
+              </div>
+              <div class="stat-bar-row">
+                <span class="stat-label mana-text">MP</span>
+                <div id="player-mp-bar" class="segmented-bar mp-bar"></div>
+                <span id="player-mp-text" class="stat-numbers">10 / 10</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hand-dock">
+          <div id="player-hand" class="player-hand"></div>
+          <div class="hand-actions">
+            <button type="button" id="btn-skip-turn" class="ps1-btn ps1-btn-mana btn-skip">
+              ПРОПУСТИТЬ ХОД (+3 MP)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="arena-log-panel ps1-bevel">
+        <h2 class="panel-title">ХРОНИКА БОЯ</h2>
+        <div id="arena-combat-log" class="arena-combat-log"></div>
+      </aside>
+    </div>
+  </section>
+
+  <div id="modal-gameover" class="modal-overlay" hidden>
+    <div class="ash-particles" aria-hidden="true"></div>
+    <div class="modal-box ps1-bevel gameover-box">
+      <h2 id="gameover-title" class="gameover-title">ПОБЕДА!</h2>
+      <p id="gameover-subtitle" class="gameover-subtitle">Враг повержен в прах</p>
+      <div class="rating-result-box ps1-bevel">
+        <span class="rating-label">ИЗМЕНЕНИЕ РЕЙТИНГА</span>
+        <div id="gameover-rating" class="gameover-rating">1000 → 1025 (+25)</div>
+      </div>
+      <button type="button" id="btn-return-lobby" class="ps1-btn ps1-btn-gold">
+        ВЕРНУТЬСЯ В ЛОББИ
+      </button>
+    </div>
+  </div>
+
+  <div id="modal-matchlog" class="modal-overlay" hidden>
+    <div class="modal-box ps1-bevel matchlog-modal-box">
+      <div class="modal-header">
+        <h2 id="matchlog-title" class="panel-title">ЛОГ БОЯ</h2>
+        <button type="button" id="btn-close-matchlog" class="ps1-btn ps1-btn-blood">✕</button>
+      </div>
+      <div id="matchlog-content" class="matchlog-content"></div>
+      <div class="modal-footer">
+        <button type="button" id="btn-close-matchlog-bottom" class="ps1-btn ps1-btn-gold">
+          ЗАКРЫТЬ [ESC]
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
